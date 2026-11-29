@@ -1,0 +1,51 @@
+{
+  "swagger": "2.0",
+  "info": { "title": "Legacy Inventory", "version": "1.0.0" },
+  "host": "inventory.example.com",
+  "basePath": "/api/",
+  "schemes": ["http", "https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "key": { "type": "apiKey", "in": "query", "name": "api_key" }
+  },
+  "security": [{ "key": [] }],
+  "paths": {
+    "/items": {
+      "post": {
+        "tags": ["items"],
+        "summary": "Create item",
+        "parameters": [
+          { "name": "body", "in": "body", "required": true, "schema": { "$ref": "#/definitions/Item" } },
+          { "name": "X-Request-Id", "in": "header", "type": "string", "default": "req-1" }
+        ],
+        "responses": {
+          "201": { "description": "Created", "schema": { "$ref": "#/definitions/Item" } },
+          "400": { "description": "Invalid", "examples": { "application/json": { "error": "bad_sku" } } }
+        }
+      }
+    },
+    "/items/{sku}/image": {
+      "put": {
+        "tags": ["items"],
+        "summary": "Upload image",
+        "consumes": ["multipart/form-data"],
+        "parameters": [
+          { "name": "sku", "in": "path", "required": true, "type": "string" },
+          { "name": "file", "in": "formData", "type": "file" },
+          { "name": "caption", "in": "formData", "type": "string", "default": "front" }
+        ],
+        "responses": { "204": { "description": "Uploaded" } }
+      }
+    }
+  },
+  "definitions": {
+    "Item": {
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "example": "SKU-1" },
+        "qty": { "type": "integer" }
+      }
+    }
+  }
+}

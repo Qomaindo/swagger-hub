@@ -1,0 +1,46 @@
+{{define "content"}}
+<div class="w-full space-y-6 px-margin py-space-xl lg:px-margin-desktop">
+  <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+    <div>
+      <div class="flex items-center gap-2">
+        <h1 class="text-headline-lg text-ink">User List</h1>
+        <span id="user-count" class="badge badge-neutral" hidden></span>
+      </div>
+      <p class="mt-1 max-w-2xl text-body-md text-slate-500">People who can sign in to Swagger Hub and what each role is allowed to do.</p>
+    </div>
+    {{if .IsAdmin}}
+    <button type="button" data-action="add-user" class="btn btn-primary self-start lg:self-auto">
+      <span class="material-symbols-outlined">person_add</span>Add User
+    </button>
+    {{end}}
+  </div>
+
+  <div class="card flex flex-col justify-between gap-3 p-2 md:flex-row md:items-center">
+    <div class="flex items-center gap-1 overflow-x-auto" role="group" aria-label="Filter by role">
+      <button type="button" class="chip border-transparent" data-role="" aria-pressed="true">All <span data-count></span></button>
+      <button type="button" class="chip border-transparent" data-role="admin" aria-pressed="false">Admins <span data-count></span></button>
+      <button type="button" class="chip border-transparent" data-role="developer" aria-pressed="false">Developers <span data-count></span></button>
+      <button type="button" class="chip border-transparent" data-role="viewer" aria-pressed="false">Viewers <span data-count></span></button>
+    </div>
+    <div class="relative w-full md:w-72">
+      <span class="material-symbols-outlined pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[16px] text-slate-400">search</span>
+      <label class="sr-only" for="user-search">Filter users</label>
+      <input id="user-search" type="search" class="input h-8 pl-8 text-body-sm" placeholder="Filter by name or email…" autocomplete="off">
+    </div>
+  </div>
+
+  <div id="users-root" aria-live="polite" aria-busy="true">
+    <div class="card space-y-4 p-5">
+      <div class="flex items-center gap-3"><span class="skeleton block h-8 w-8 rounded-full"></span><span class="skeleton block h-4 w-48"></span></div>
+      <div class="flex items-center gap-3"><span class="skeleton block h-8 w-8 rounded-full"></span><span class="skeleton block h-4 w-40"></span></div>
+      <div class="flex items-center gap-3"><span class="skeleton block h-8 w-8 rounded-full"></span><span class="skeleton block h-4 w-56"></span></div>
+    </div>
+  </div>
+
+  <div class="grid gap-3 text-body-sm text-slate-500 md:grid-cols-3">
+    <p><span class="badge badge-version font-sans">Admin</span> manages users and everything below.</p>
+    <p><span class="badge badge-success">Developer</span> imports projects and edits environments.</p>
+    <p><span class="badge badge-neutral">Viewer</span> reads docs and runs Try It Out with masked secrets.</p>
+  </div>
+</div>
+{{end}}

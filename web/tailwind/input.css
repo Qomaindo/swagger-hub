@@ -1,0 +1,605 @@
+/*
+ * Built to web/static/css/app.css by `make css`. Components follow
+ * template/api_precision_engine/DESIGN.md, with the approved Aurora accents.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts, self-hosted in web/static/fonts (see the README there). Variable fonts split into Google
+   Fonts' latin and latin-ext subsets, so a page downloads only the subset its text needs. No
+   request leaves the server, so pages also work offline. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Icons: axes opsz 20-24, wght 400, FILL 0-1, GRAD 0. font-display: block so icon names never
+   flash as text. */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../fonts/material-symbols-outlined.woff2') format('woff2');
+}
+
+/* Base */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-body-md text-ink antialiased;
+    overscroll-behavior: none;
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    @apply font-mono;
+  }
+  ::selection {
+    background: rgba(99, 102, 241, 0.18);
+  }
+  /* Thin, quiet scrollbars instead of the template's hidden ones. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    font-size: 18px;
+    line-height: 1;
+    vertical-align: middle;
+    user-select: none;
+  }
+  .material-symbols-outlined.filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  }
+}
+
+/* Components */
+@layer components {
+  /* Focus ring: crisp indigo edge with a faint violet halo (Aurora accent). */
+  .aurora-ring {
+    @apply outline-none;
+  }
+  .aurora-ring:focus-visible,
+  .btn:focus-visible,
+  .chip:focus-visible,
+  .tab:focus-visible,
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 1px #6366f1, 0 0 0 4px rgba(139, 92, 246, 0.15);
+  }
+
+  /* Aurora accents */
+  .aurora-strip {
+    @apply h-0.5 w-full bg-aurora-line;
+  }
+  .aurora-text {
+    @apply bg-aurora-line bg-clip-text text-transparent;
+  }
+  .aurora-mesh {
+    background-color: #fafafa;
+    background-image:
+      radial-gradient(at 12% 18%, rgba(34, 211, 238, 0.16) 0px, transparent 45%),
+      radial-gradient(at 88% 12%, rgba(99, 102, 241, 0.14) 0px, transparent 45%),
+      radial-gradient(at 75% 88%, rgba(139, 92, 246, 0.14) 0px, transparent 50%),
+      radial-gradient(at 20% 90%, rgba(99, 102, 241, 0.08) 0px, transparent 40%);
+  }
+
+  /* Sidebar navigation */
+  .nav-item {
+    @apply relative flex h-9 items-center gap-3 rounded-md px-3 text-body-md font-medium text-slate-600 transition-colors;
+  }
+  .nav-item:hover {
+    @apply bg-slate-100 text-ink;
+  }
+  .nav-item.is-active {
+    @apply bg-white text-ink shadow-subtle ring-1 ring-line;
+  }
+  .nav-item.is-active::before {
+    content: '';
+    @apply absolute -left-3 top-1.5 bottom-1.5 w-0.5 rounded-full bg-aurora-line;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex h-9 select-none items-center justify-center gap-2 whitespace-nowrap rounded border px-3.5 text-body-md font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply h-8 px-2.5 text-body-sm;
+  }
+  .btn-icon {
+    @apply w-9 px-0;
+  }
+  .btn-sm.btn-icon {
+    @apply w-8;
+  }
+  .btn-primary {
+    @apply border-ink bg-ink text-white hover:bg-slate-800 active:bg-slate-950;
+  }
+  .btn-secondary {
+    @apply border-line bg-white text-ink hover:border-slate-300 hover:bg-slate-50;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-transparent text-slate-600 hover:bg-slate-100 hover:text-ink;
+  }
+  .btn-danger {
+    @apply border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100;
+  }
+  .btn-accent {
+    @apply border-transparent bg-indigo-600 text-white hover:bg-indigo-700;
+  }
+
+  /* Form controls */
+  .label {
+    @apply mb-1.5 block text-label-md text-slate-700;
+  }
+  .input,
+  .select,
+  .textarea {
+    @apply block w-full rounded border border-line bg-white px-3 text-body-md text-ink transition-shadow placeholder:text-slate-400 disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .input,
+  .select {
+    @apply h-9;
+  }
+  .textarea {
+    @apply py-2 leading-relaxed;
+  }
+  .input-mono {
+    @apply font-mono text-code-md;
+  }
+  .input.is-invalid,
+  .select.is-invalid,
+  .textarea.is-invalid {
+    @apply border-rose-400;
+  }
+  .field-error {
+    @apply mt-1 text-body-sm text-rose-600;
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-[20px] items-center justify-center rounded border border-line bg-slate-100 px-1 font-mono text-[10px] font-medium text-slate-500;
+  }
+
+  /* Cards and surfaces */
+  .card {
+    @apply rounded-lg border border-line bg-white shadow-subtle;
+  }
+  .card-hover {
+    @apply transition-shadow hover:shadow-hover;
+  }
+  .section-title {
+    @apply text-label-sm uppercase tracking-wider text-slate-500;
+  }
+
+  /* Badges and pills */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-label-sm;
+  }
+  .badge-neutral {
+    @apply border-line bg-slate-50 text-slate-600;
+  }
+  .badge-version {
+    @apply border-indigo-200 bg-indigo-50 font-mono text-indigo-700;
+  }
+  .badge-success {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-700;
+  }
+  .badge-danger {
+    @apply border-rose-200 bg-rose-50 text-rose-700;
+  }
+  .badge-info {
+    @apply border-sky-200 bg-sky-50 text-sky-700;
+  }
+  .dot {
+    @apply inline-block h-1.5 w-1.5 rounded-full;
+  }
+
+  /* HTTP method badges */
+  .badge-method {
+    @apply inline-flex min-w-[56px] items-center justify-center rounded border px-1.5 py-0.5 font-mono text-[11px] font-bold uppercase leading-[14px] tracking-wide;
+  }
+  .m-get {
+    @apply border-emerald-200 bg-emerald-50 text-emerald-600;
+  }
+  .m-post {
+    @apply border-indigo-200 bg-indigo-50 text-indigo-600;
+  }
+  .m-put,
+  .m-patch {
+    @apply border-violet-200 bg-violet-50 text-violet-600;
+  }
+  .m-delete {
+    @apply border-rose-200 bg-rose-50 text-rose-600;
+  }
+  .m-head,
+  .m-options,
+  .m-other {
+    @apply border-slate-200 bg-slate-50 text-slate-600;
+  }
+
+  /* Tables */
+  .table-wrap {
+    /* relative: absolutely positioned children (sr-only labels) stay inside the scroll box
+       instead of widening the whole page on small screens. */
+    @apply relative overflow-x-auto rounded-lg border border-line bg-white;
+  }
+  .table-base {
+    @apply w-full border-collapse text-left text-body-md;
+  }
+  .table-base thead th {
+    @apply border-b border-line bg-slate-50 px-3 py-2 text-label-sm font-medium uppercase tracking-wider text-slate-500;
+  }
+  .table-base tbody td {
+    @apply border-b border-line-soft px-3 py-2 align-middle;
+  }
+  .table-base tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Tabs */
+  .tab {
+    @apply -mb-px inline-flex h-10 items-center gap-2 border-b-2 border-transparent px-1 text-body-md font-medium text-slate-500 transition-colors hover:text-ink;
+  }
+  .tab.is-active {
+    @apply border-ink text-ink;
+  }
+  .chip {
+    @apply inline-flex h-7 items-center gap-1.5 rounded border border-line bg-white px-2.5 text-body-sm font-medium text-slate-600 transition-colors hover:border-slate-300 hover:text-ink;
+  }
+  .chip.is-active {
+    @apply border-ink bg-ink text-white;
+  }
+
+  /* Code / JSON viewer */
+  .code-block {
+    @apply overflow-hidden rounded-lg border border-line bg-white;
+  }
+  .code-block-header {
+    @apply flex h-9 items-center justify-between border-b border-line bg-canvas px-3 text-label-sm text-slate-500;
+  }
+  .code-block pre {
+    @apply m-0 overflow-auto p-3 font-mono text-code-md text-ink;
+  }
+  .tok-key {
+    @apply text-indigo-700;
+  }
+  .tok-str {
+    @apply text-emerald-700;
+  }
+  .tok-num {
+    @apply text-sky-700;
+  }
+  .tok-bool {
+    @apply text-violet-700;
+  }
+  .tok-null {
+    @apply text-rose-600;
+  }
+  .tok-punct {
+    @apply text-slate-400;
+  }
+  .tok-var {
+    @apply rounded bg-indigo-50 px-0.5 text-indigo-700;
+  }
+  .tok-var-missing {
+    @apply rounded bg-rose-50 px-0.5 text-rose-600;
+  }
+  .line-no {
+    @apply inline-block w-8 select-none pr-3 text-right text-[11px] text-slate-400;
+  }
+  .code-block.is-wrapped pre {
+    @apply whitespace-pre-wrap break-all;
+  }
+
+  /* Full screen view (openFullscreen): the moved element fills the window body. */
+  .fs-body > .is-fullscreen {
+    @apply h-full;
+  }
+  .code-block.is-fullscreen {
+    @apply flex flex-col;
+  }
+  .code-block.is-fullscreen pre {
+    @apply min-h-0 flex-1;
+    max-height: none !important;
+    height: auto !important;
+  }
+  .is-fullscreen .resize-grip {
+    @apply hidden;
+  }
+
+  /* Drag bar under a resizable block (heightGrip). */
+  .resize-grip {
+    @apply relative flex h-2.5 cursor-row-resize items-center justify-center bg-canvas outline-none transition-colors hover:bg-indigo-50 focus-visible:bg-indigo-50;
+  }
+  .resize-grip::after {
+    content: '';
+    @apply h-[3px] w-8 rounded-full bg-slate-300;
+  }
+  .resize-grip:hover::after,
+  .resize-grip:focus-visible::after {
+    @apply bg-indigo-400;
+  }
+  .code-block .resize-grip {
+    @apply border-t border-line-soft;
+  }
+  .code-editor + .resize-grip {
+    @apply mt-px rounded-b;
+  }
+
+  /* JSON body editor (codeEditor): a transparent textarea over a coloured copy of its text. Both
+     layers must share every metric that affects where characters land. */
+  .code-editor {
+    @apply relative h-48 overflow-hidden rounded-t-lg border border-line bg-white focus-within:border-indigo-400 focus-within:ring-2 focus-within:ring-indigo-100;
+    min-height: 5rem;
+  }
+  .code-editor.is-fullscreen {
+    @apply rounded-lg;
+  }
+  .code-editor-layer,
+  .code-editor-input {
+    @apply absolute inset-0 m-0 border-0 font-mono text-code-md;
+    padding: 0.625rem 0.75rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+    tab-size: 2;
+    white-space: pre;
+    font-variant-ligatures: none;
+    word-wrap: normal;
+  }
+  .code-editor-layer {
+    @apply pointer-events-none overflow-hidden text-ink;
+    /* Room past the textarea's scrollbars so both layers can scroll equally far. */
+    padding-right: calc(0.75rem + 24px);
+    padding-bottom: calc(0.625rem + 24px);
+  }
+  .code-editor-input {
+    @apply resize-none overflow-auto bg-transparent text-transparent outline-none;
+    caret-color: theme('colors.ink');
+  }
+  .code-editor-input::selection {
+    background: rgb(99 102 241 / 0.25);
+    color: transparent;
+  }
+
+  /* Column resizer between the project page's columns. */
+  .col-resizer {
+    @apply absolute top-0 z-10 flex h-full w-3 cursor-col-resize justify-center rounded outline-none;
+  }
+  .col-resizer::after {
+    content: '';
+    @apply h-full w-[3px] rounded-full bg-transparent transition-colors;
+  }
+  .col-resizer:hover::after,
+  .col-resizer:focus-visible::after,
+  .is-col-resizing .col-resizer::after {
+    @apply bg-indigo-300;
+  }
+
+  /* Overlays */
+  /* The backdrop sits inside the overlay root (which sets the z-index) and before the panel's
+     positioned wrapper, so the panel paints above it. */
+  .modal-backdrop {
+    @apply fixed inset-0 bg-slate-900/40 animate-fade-in;
+  }
+  .modal-panel {
+    @apply relative w-full rounded-xl border border-slate-300 bg-white shadow-modal animate-slide-up;
+  }
+  .popover {
+    @apply rounded-lg border border-slate-300 bg-white shadow-overlay;
+  }
+
+  /* Toasts */
+  .toast {
+    @apply pointer-events-auto flex w-80 items-start gap-2.5 rounded-lg border bg-white px-3.5 py-3 text-body-md shadow-overlay animate-slide-up;
+  }
+  .toast-success {
+    @apply border-emerald-200;
+  }
+  .toast-error {
+    @apply border-rose-200;
+  }
+  .toast-info {
+    @apply border-indigo-200;
+  }
+
+  /* Loading skeleton */
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded bg-slate-100;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+
+  /* Toggle switch (input[type=checkbox].switch) */
+  .switch {
+    @apply relative h-5 w-9 cursor-pointer appearance-none rounded-full bg-slate-300 transition-colors;
+  }
+  .switch::after {
+    content: '';
+    @apply absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-white shadow-subtle transition-transform;
+  }
+  .switch:checked {
+    @apply bg-indigo-600;
+  }
+  .switch:checked::after {
+    @apply translate-x-4;
+  }
+}
+
+/* Sidebar icon rail (768px to 1023px). The header's menu button adds .is-open to expand it over the
+   page. Labels stay in the accessibility tree (visually hidden) so links keep their names;
+   .sidebar-hide parts (section title, logout) are removed until the rail is expanded. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  #sidebar:not(.is-open) {
+    width: 4rem;
+  }
+  #sidebar:not(.is-open) .sidebar-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  #sidebar:not(.is-open) .sidebar-hide {
+    display: none;
+  }
+  #sidebar:not(.is-open) .sidebar-head {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #sidebar:not(.is-open) nav {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  #sidebar:not(.is-open) .nav-item {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #sidebar:not(.is-open) .nav-item.is-active::before {
+    left: -0.5rem;
+  }
+  #sidebar:not(.is-open) .sidebar-user {
+    padding: 0.75rem 0;
+  }
+  #sidebar:not(.is-open) .sidebar-user-card {
+    justify-content: center;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+/* Minimized sidebar (from 1024px): the header's collapse button adds .sidebar-collapsed to <html>
+   (the server renders it from the sh_sidebar cookie). Same icon rail as above; nav items keep
+   their title tooltips. */
+#app-shell {
+  transition: padding-left 0.2s ease;
+}
+
+/* While dragging a resizer, keep its cursor everywhere and stop text selection. */
+.is-col-resizing,
+.is-col-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+.is-row-resizing,
+.is-row-resizing * {
+  cursor: row-resize !important;
+  user-select: none !important;
+}
+@media (min-width: 1024px) {
+  .sidebar-collapsed #app-shell {
+    padding-left: 4rem;
+  }
+  .sidebar-collapsed #sidebar {
+    width: 4rem;
+  }
+  .sidebar-collapsed #sidebar .sidebar-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .sidebar-collapsed #sidebar .sidebar-hide {
+    display: none;
+  }
+  .sidebar-collapsed #sidebar .sidebar-head {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .sidebar-collapsed #sidebar nav {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .sidebar-collapsed #sidebar .nav-item {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .sidebar-collapsed #sidebar .nav-item.is-active::before {
+    left: -0.5rem;
+  }
+  .sidebar-collapsed #sidebar .sidebar-user {
+    padding: 0.75rem 0;
+  }
+  .sidebar-collapsed #sidebar .sidebar-user-card {
+    justify-content: center;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+}

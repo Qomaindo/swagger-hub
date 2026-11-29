@@ -1,0 +1,24 @@
+{{define "layout.html"}}<!DOCTYPE html>
+<html lang="en"{{if .SidebarCollapsed}} class="sidebar-collapsed"{{end}}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Swagger Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
+  {{template "head_assets"}}
+  <script id="boot" type="application/json">{{.Boot}}</script>
+  <script type="module" src="/static/js/shell.js"></script>
+  {{if .Page}}<script type="module" src="/static/js/pages/{{.Page}}.js"></script>{{end}}
+</head>
+<body>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[70] btn btn-secondary">Skip to content</a>
+  {{template "sidebar" .}}
+  <div id="app-shell" class="flex min-h-screen flex-col md:pl-16 lg:pl-sidebar">
+    {{template "header" .}}
+    <main id="main" class="flex-1" tabindex="-1">{{block "content" .}}{{end}}</main>
+  </div>
+  {{template "cmdk" .}}
+  {{if .ShowImport}}{{template "import_modal" .}}{{end}}
+  {{template "toasts" .}}
+</body>
+</html>{{end}}

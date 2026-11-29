@@ -1,0 +1,69 @@
+{{define "content"}}
+<div class="border-b border-line bg-white">
+  <div class="w-full px-margin pt-space-lg lg:px-6">
+    <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
+      <div class="flex min-w-0 items-start gap-4">
+        <span class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-ink text-white shadow-subtle"><span class="material-symbols-outlined text-[24px]">api</span></span>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="truncate text-headline-lg text-ink" data-project-name>{{.Title}}</h1>
+            <span class="badge badge-version" data-project-version hidden></span>
+            <span class="badge badge-neutral" data-project-format hidden></span>
+          </div>
+          <p class="mt-1 max-w-3xl text-body-md text-slate-500" data-project-description></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-end gap-2">
+        <div>
+          <label class="label mb-1 text-label-sm" for="env-select">Environment</label>
+          <div class="relative">
+            <span class="dot pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 bg-emerald-500" aria-hidden="true"></span>
+            <select id="env-select" class="select w-52 pl-7" disabled><option>Loading…</option></select>
+          </div>
+        </div>
+        <a class="btn btn-secondary" id="export-link" href="#" download>
+          <span class="material-symbols-outlined">download</span>Export OpenAPI
+        </a>
+        {{if .CanEditProject}}
+        <button type="button" class="btn btn-secondary" data-action="import" data-project-id="{{index .Boot "project_id"}}">
+          <span class="material-symbols-outlined">refresh</span>Re-import
+        </button>
+        {{end}}
+      </div>
+    </div>
+
+    <div class="mt-5 flex gap-6" role="tablist" aria-label="Project sections">
+      <button type="button" class="tab is-active" role="tab" id="tab-api" data-tab="api" aria-controls="panel-api" aria-selected="true">
+        API List <span class="rounded-full bg-ink px-1.5 py-px font-mono text-[10px] font-semibold text-white" data-endpoint-total>…</span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-env" data-tab="env" aria-controls="panel-env" aria-selected="false" tabindex="-1">
+        Env Setting <span class="dot bg-indigo-500" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-members" data-tab="members" aria-controls="panel-members" aria-selected="false" tabindex="-1">
+        Members <span class="rounded-full bg-slate-200 px-1.5 py-px font-mono text-[10px] font-semibold text-slate-600" data-member-total hidden></span>
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-changes" data-tab="changes" aria-controls="panel-changes" aria-selected="false" tabindex="-1">
+        Changes
+      </button>
+      <button type="button" class="tab" role="tab" id="tab-activity" data-tab="activity" aria-controls="panel-activity" aria-selected="false" tabindex="-1">
+        Activity
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="w-full px-margin py-space-lg lg:px-6">
+  <section id="panel-api" role="tabpanel" aria-labelledby="tab-api" class="space-y-5">
+    <div class="space-y-3" aria-busy="true" data-loading>
+      <span class="skeleton block h-24 w-full"></span>
+      <span class="skeleton block h-14 w-full"></span>
+      <span class="skeleton block h-14 w-full"></span>
+      <span class="skeleton block h-14 w-full"></span>
+    </div>
+  </section>
+  <section id="panel-env" role="tabpanel" aria-labelledby="tab-env" hidden></section>
+  <section id="panel-members" role="tabpanel" aria-labelledby="tab-members" hidden></section>
+  <section id="panel-changes" role="tabpanel" aria-labelledby="tab-changes" hidden></section>
+  <section id="panel-activity" role="tabpanel" aria-labelledby="tab-activity" hidden></section>
+</div>
+{{end}}

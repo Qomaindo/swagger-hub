@@ -1,0 +1,121 @@
+{
+  "info": {
+    "_postman_id": "0d3f6a8e-1111-4c2b-9a77-000000000001",
+    "name": "Core Payment API",
+    "description": "Payments, refunds and file uploads.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "2.4.0"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://api.example.com/v2/" },
+    { "key": "token", "value": "tok_123" },
+    { "key": "customer_id", "value": "cus_1" }
+  ],
+  "item": [
+    {
+      "name": "Charges",
+      "item": [
+        {
+          "name": "Create charge",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{$guid}}", "description": "Prevents duplicate charges" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 4900,\n  \"currency\": \"usd\",\n  \"customer_id\": {{customer_id}}\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/charges", "host": ["{{base_url}}"], "path": ["charges"] }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "code": 201,
+              "status": "Created",
+              "header": [{ "key": "Content-Type", "value": "application/json; charset=utf-8" }],
+              "body": "{\"id\":\"ch_1\",\"status\":\"succeeded\"}"
+            },
+            {
+              "name": "Bad request",
+              "code": 400,
+              "status": "Bad Request",
+              "_postman_previewlanguage": "json",
+              "body": "{\"error\":\"invalid_amount\"}"
+            },
+            { "name": "Duplicate status", "code": 201, "body": "{}" }
+          ]
+        },
+        {
+          "name": "Get charge",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/charges/:charge_id?expand=customer&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["charges", ":charge_id"],
+              "query": [
+                { "key": "expand", "value": "customer" },
+                { "key": "limit", "value": "10", "disabled": true, "description": "Page size" }
+              ],
+              "variable": [{ "key": "charge_id", "value": "ch_1", "description": "Charge ID" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refunds",
+          "auth": {
+            "type": "apikey",
+            "apikey": [
+              { "key": "key", "value": "X-Refund-Key" },
+              { "key": "value", "value": "secret-literal" },
+              { "key": "in", "value": "header" }
+            ]
+          },
+          "item": [
+            {
+              "name": "Refund charge",
+              "request": {
+                "method": "post",
+                "url": "{{base_url}}/charges/{{charge_id}}/refunds",
+                "body": {
+                  "mode": "urlencoded",
+                  "urlencoded": [
+                    { "key": "amount", "value": "100" },
+                    { "key": "reason", "value": "duplicate", "disabled": true },
+                    { "key": "note", "value": "n" }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "request": { "method": "GET", "auth": { "type": "noauth" }, "url": "https://status.example.com/health" }
+    },
+    {
+      "name": "Upload file",
+      "request": {
+        "method": "PUT",
+        "url": { "raw": "{{base_url}}/files", "host": ["{{base_url}}"], "path": ["files"] },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": "/tmp/a.txt" },
+            { "key": "name", "value": "a.txt", "type": "text" }
+          ]
+        }
+      }
+    }
+  ]
+}

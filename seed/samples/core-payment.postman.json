@@ -1,0 +1,791 @@
+{
+  "info": {
+    "_postman_id": "6c1f2a9e-4b0d-4a8f-9a77-5c2f8d1e0a01",
+    "name": "Core Payment API",
+    "description": "Charges, refunds, customers and webhook endpoints for the payment platform.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "2.4.0"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://httpbin.org/anything",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "demo-payment-token",
+      "type": "secret"
+    },
+    {
+      "key": "customer_id",
+      "value": "cus_demo_001",
+      "type": "string"
+    },
+    {
+      "key": "charge_id",
+      "value": "ch_3MvY82Lkd82j",
+      "type": "string"
+    },
+    {
+      "key": "refund_id",
+      "value": "re_1Nq2Xk",
+      "type": "string"
+    },
+    {
+      "key": "webhook_id",
+      "value": "we_demo_001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Charges",
+      "description": "Create, capture and look up card charges.",
+      "item": [
+        {
+          "name": "Create a charge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}",
+                "description": "Prevents duplicate charges on retry."
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/charges",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "charges"
+              ]
+            },
+            "description": "Charges a customer's default payment method. Amounts are in the smallest currency unit.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 4900,\n  \"currency\": \"usd\",\n  \"customer\": \"{{customer_id}}\",\n  \"capture\": true,\n  \"description\": \"Pro plan, monthly\",\n  \"metadata\": {\n    \"order_id\": \"ord_1082\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Charge created",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"ch_3MvY82Lkd82j\",\n  \"object\": \"charge\",\n  \"amount\": 4900,\n  \"currency\": \"usd\",\n  \"status\": \"succeeded\",\n  \"captured\": true,\n  \"customer\": \"cus_demo_001\",\n  \"description\": \"Pro plan, monthly\",\n  \"metadata\": {\n    \"order_id\": \"ord_1082\"\n  },\n  \"created\": 1714029410\n}"
+            },
+            {
+              "name": "Invalid amount",
+              "originalRequest": {},
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"type\": \"invalid_request_error\",\n    \"param\": \"amount\",\n    \"message\": \"Amount must be at least 50 cents.\"\n  }\n}"
+            },
+            {
+              "name": "Missing token",
+              "originalRequest": {},
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"type\": \"authentication_error\",\n    \"message\": \"Invalid or missing API token.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List charges",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/charges?limit=20&customer={{customer_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "charges"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "1 to 100, default 20."
+                },
+                {
+                  "key": "customer",
+                  "value": "{{customer_id}}",
+                  "description": "Only charges for this customer."
+                },
+                {
+                  "key": "starting_after",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Cursor for pagination."
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Charges",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"object\": \"list\",\n  \"has_more\": false,\n  \"data\": [\n    {\n      \"id\": \"ch_3MvY82Lkd82j\",\n      \"object\": \"charge\",\n      \"amount\": 4900,\n      \"currency\": \"usd\",\n      \"status\": \"succeeded\",\n      \"captured\": true,\n      \"customer\": \"cus_demo_001\",\n      \"description\": \"Pro plan, monthly\",\n      \"metadata\": {\n        \"order_id\": \"ord_1082\"\n      },\n      \"created\": 1714029410\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve a charge",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/charges/:charge_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "charges",
+                ":charge_id"
+              ],
+              "variable": [
+                {
+                  "key": "charge_id",
+                  "value": "{{charge_id}}",
+                  "description": "Charge ID (ch_...)."
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Charge",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"ch_3MvY82Lkd82j\",\n  \"object\": \"charge\",\n  \"amount\": 4900,\n  \"currency\": \"usd\",\n  \"status\": \"succeeded\",\n  \"captured\": true,\n  \"customer\": \"cus_demo_001\",\n  \"description\": \"Pro plan, monthly\",\n  \"metadata\": {\n    \"order_id\": \"ord_1082\"\n  },\n  \"created\": 1714029410\n}"
+            },
+            {
+              "name": "Not found",
+              "originalRequest": {},
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"type\": \"invalid_request_error\",\n    \"message\": \"No such charge.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Capture a charge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/charges/:charge_id/capture",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "charges",
+                ":charge_id",
+                "capture"
+              ],
+              "variable": [
+                {
+                  "key": "charge_id",
+                  "value": "{{charge_id}}",
+                  "description": "An uncaptured charge."
+                }
+              ]
+            },
+            "description": "Captures a charge created with capture=false.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 4900\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Captured",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"ch_3MvY82Lkd82j\",\n  \"object\": \"charge\",\n  \"amount\": 4900,\n  \"currency\": \"usd\",\n  \"status\": \"succeeded\",\n  \"captured\": true,\n  \"customer\": \"cus_demo_001\",\n  \"description\": \"Pro plan, monthly\",\n  \"metadata\": {\n    \"order_id\": \"ord_1082\"\n  },\n  \"created\": 1714029410\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Refunds",
+      "item": [
+        {
+          "name": "Create a refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/refunds",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "refunds"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"charge\": \"{{charge_id}}\",\n  \"amount\": 1500,\n  \"reason\": \"requested_by_customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Refund created",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"re_1Nq2Xk\",\n  \"object\": \"refund\",\n  \"amount\": 1500,\n  \"charge\": \"ch_3MvY82Lkd82j\",\n  \"status\": \"succeeded\",\n  \"reason\": \"requested_by_customer\",\n  \"created\": 1714033010\n}"
+            },
+            {
+              "name": "Already refunded",
+              "originalRequest": {},
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"type\": \"invalid_request_error\",\n    \"message\": \"Charge has already been fully refunded.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "List refunds",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/refunds?charge={{charge_id}}&limit=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "refunds"
+              ],
+              "query": [
+                {
+                  "key": "charge",
+                  "value": "{{charge_id}}"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Refunds",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"object\": \"list\",\n  \"has_more\": false,\n  \"data\": [\n    {\n      \"id\": \"re_1Nq2Xk\",\n      \"object\": \"refund\",\n      \"amount\": 1500,\n      \"charge\": \"ch_3MvY82Lkd82j\",\n      \"status\": \"succeeded\",\n      \"reason\": \"requested_by_customer\",\n      \"created\": 1714033010\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve a refund",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/refunds/:refund_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "refunds",
+                ":refund_id"
+              ],
+              "variable": [
+                {
+                  "key": "refund_id",
+                  "value": "{{refund_id}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Refund",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"re_1Nq2Xk\",\n  \"object\": \"refund\",\n  \"amount\": 1500,\n  \"charge\": \"ch_3MvY82Lkd82j\",\n  \"status\": \"succeeded\",\n  \"reason\": \"requested_by_customer\",\n  \"created\": 1714033010\n}"
+            },
+            {
+              "name": "Not found",
+              "originalRequest": {},
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"type\": \"invalid_request_error\",\n    \"message\": \"No such refund.\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Create a customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/customers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "customers"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jordan@example.com\",\n  \"name\": \"Jordan Rivera\",\n  \"phone\": \"+1 415 555 0142\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Customer created",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"cus_demo_001\",\n  \"object\": \"customer\",\n  \"email\": \"jordan@example.com\",\n  \"name\": \"Jordan Rivera\",\n  \"phone\": \"+1 415 555 0142\",\n  \"metadata\": {},\n  \"created\": 1713900000\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve a customer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/customers/:customer_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "customers",
+                ":customer_id"
+              ],
+              "variable": [
+                {
+                  "key": "customer_id",
+                  "value": "{{customer_id}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Customer",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"cus_demo_001\",\n  \"object\": \"customer\",\n  \"email\": \"jordan@example.com\",\n  \"name\": \"Jordan Rivera\",\n  \"phone\": \"+1 415 555 0142\",\n  \"metadata\": {},\n  \"created\": 1713900000\n}"
+            },
+            {
+              "name": "Not found",
+              "originalRequest": {},
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"error\": {\n    \"type\": \"invalid_request_error\",\n    \"message\": \"No such customer.\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update a customer",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/customers/:customer_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "customers",
+                ":customer_id"
+              ],
+              "variable": [
+                {
+                  "key": "customer_id",
+                  "value": "{{customer_id}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jordan A. Rivera\",\n  \"metadata\": {\n    \"tier\": \"gold\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Updated",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"cus_demo_001\",\n  \"object\": \"customer\",\n  \"email\": \"jordan@example.com\",\n  \"name\": \"Jordan A. Rivera\",\n  \"phone\": \"+1 415 555 0142\",\n  \"metadata\": {\n    \"tier\": \"gold\"\n  },\n  \"created\": 1713900000\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete a customer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/customers/:customer_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "customers",
+                ":customer_id"
+              ],
+              "variable": [
+                {
+                  "key": "customer_id",
+                  "value": "{{customer_id}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Deleted",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"cus_demo_001\",\n  \"object\": \"customer\",\n  \"deleted\": true\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "Create a webhook endpoint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/v1/webhook_endpoints",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhook_endpoints"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://hooks.example.com/payments\",\n  \"enabled_events\": [\n    \"charge.succeeded\",\n    \"charge.refunded\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"we_demo_001\",\n  \"object\": \"webhook_endpoint\",\n  \"url\": \"https://hooks.example.com/payments\",\n  \"enabled_events\": [\n    \"charge.succeeded\",\n    \"charge.refunded\"\n  ],\n  \"status\": \"enabled\",\n  \"created\": 1713950000,\n  \"secret\": \"whsec_example_only\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List webhook endpoints",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/webhook_endpoints",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhook_endpoints"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Endpoints",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"object\": \"list\",\n  \"has_more\": false,\n  \"data\": [\n    {\n      \"id\": \"we_demo_001\",\n      \"object\": \"webhook_endpoint\",\n      \"url\": \"https://hooks.example.com/payments\",\n      \"enabled_events\": [\n        \"charge.succeeded\",\n        \"charge.refunded\"\n      ],\n      \"status\": \"enabled\",\n      \"created\": 1713950000\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete a webhook endpoint",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/v1/webhook_endpoints/:webhook_id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "v1",
+                "webhook_endpoints",
+                ":webhook_id"
+              ],
+              "variable": [
+                {
+                  "key": "webhook_id",
+                  "value": "{{webhook_id}}"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Deleted",
+              "originalRequest": {},
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"we_demo_001\",\n  \"object\": \"webhook_endpoint\",\n  \"deleted\": true\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

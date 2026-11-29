@@ -1,0 +1,24 @@
+{{define "share_layout.html"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>{{.Title}} · Shared response · Swagger Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
+  {{template "head_assets"}}
+  <script id="boot" type="application/json">{{.Boot}}</script>
+  {{if .Page}}<script type="module" src="/static/js/pages/{{.Page}}.js"></script>{{end}}
+</head>
+<body class="bg-canvas">
+  <header class="border-b border-line bg-white">
+    <div class="flex h-14 w-full items-center gap-3 px-margin lg:px-margin-desktop">
+      <span class="flex items-center gap-2.5">{{template "logo" "h-7 w-7 shrink-0"}}<span class="text-headline-sm text-ink">Swagger Hub</span></span>
+      <span class="badge badge-neutral"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility</span>Read-only shared response</span>
+    </div>
+  </header>
+  <main id="main" class="w-full px-margin py-space-xl lg:px-margin-desktop">{{block "content" .}}{{end}}</main>
+  {{template "toasts" .}}
+</body>
+</html>{{end}}

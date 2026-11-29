@@ -1,0 +1,147 @@
+{{define "import_modal"}}
+<div id="import-modal" class="fixed inset-0 z-50 overflow-y-auto" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="relative flex min-h-full items-start justify-center p-4 sm:p-8">
+    <form id="import-form" class="modal-panel max-w-3xl overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="import-title" novalidate>
+      <div class="aurora-strip"></div>
+
+      <div class="flex items-start gap-4 px-6 pb-4 pt-5">
+        <div class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-indigo-50 text-indigo-600">
+          <span class="material-symbols-outlined">data_object</span>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="import-title" class="text-headline-md text-ink">Import API</h2>
+            <span class="badge badge-neutral">Postman v2.1 · OpenAPI 3 · Swagger 2</span>
+          </div>
+          <p class="mt-1 text-body-md text-slate-500">Upload or paste a JSON document. Endpoints, parameters, bodies and responses become interactive Swagger docs.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm btn-icon" data-close aria-label="Close">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="space-y-5 px-6 pb-6">
+        <fieldset>
+          <legend class="label">Import destination</legend>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-white p-3 transition-colors hover:border-slate-300 has-[:checked]:border-indigo-400 has-[:checked]:bg-indigo-50/40">
+              <input type="radio" name="mode" value="create" class="mt-0.5 accent-indigo-600" checked>
+              <span>
+                <span class="block text-label-md text-ink">Create new project</span>
+                <span class="block text-body-sm text-slate-500">Name and version come from the document.</span>
+              </span>
+            </label>
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-white p-3 transition-colors hover:border-slate-300 has-[:checked]:border-indigo-400 has-[:checked]:bg-indigo-50/40">
+              <input type="radio" name="mode" value="update" class="mt-0.5 accent-indigo-600">
+              <span>
+                <span class="block text-label-md text-ink">Update existing project</span>
+                <span class="block text-body-sm text-slate-500">Replaces endpoints, keeps environments.</span>
+              </span>
+            </label>
+          </div>
+          <div id="import-project-wrap" class="mt-3" hidden>
+            <label class="label" for="import-project">Project to update</label>
+            <select id="import-project" name="project_id" class="select"></select>
+            <p class="field-error" data-error-for="project_id" hidden></p>
+            <fieldset id="import-edits" class="mt-3 rounded-lg border border-amber-200 bg-amber-50/60 p-3" hidden>
+              <legend class="sr-only">Endpoints edited by hand</legend>
+              <p class="flex items-start gap-2 text-body-sm text-amber-900">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+                <span data-edits-text></span>
+              </p>
+              <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                <label class="flex cursor-pointer items-start gap-2 rounded-md border border-line bg-white p-2.5 has-[:checked]:border-indigo-400 has-[:checked]:bg-indigo-50/40">
+                  <input type="radio" name="keep_edits" value="true" class="mt-0.5 accent-indigo-600" checked>
+                  <span>
+                    <span class="block text-label-md text-ink" data-keep-label>Keep my edits</span>
+                    <span class="block text-body-sm text-slate-500">Edited and hand-added endpoints stay; the rest come from the file.</span>
+                  </span>
+                </label>
+                <label class="flex cursor-pointer items-start gap-2 rounded-md border border-line bg-white p-2.5 has-[:checked]:border-indigo-400 has-[:checked]:bg-indigo-50/40">
+                  <input type="radio" name="keep_edits" value="false" class="mt-0.5 accent-indigo-600">
+                  <span>
+                    <span class="block text-label-md text-ink">Overwrite with the file</span>
+                    <span class="block text-body-sm text-slate-500">Every endpoint matches the file; edits are discarded.</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+        </fieldset>
+
+        <div>
+          <div class="flex gap-6 border-b border-line" role="tablist" aria-label="Source">
+            <button type="button" class="tab is-active" role="tab" id="import-tab-file" data-tab="file" aria-selected="true" aria-controls="import-panel-file">
+              <span class="material-symbols-outlined">upload_file</span>File upload
+            </button>
+            <button type="button" class="tab" role="tab" id="import-tab-paste" data-tab="paste" aria-selected="false" aria-controls="import-panel-paste" tabindex="-1">
+              <span class="material-symbols-outlined">code</span>Paste JSON
+            </button>
+          </div>
+
+          <div id="import-panel-file" role="tabpanel" aria-labelledby="import-tab-file" data-panel="file" class="pt-4">
+            <label id="import-drop" class="flex cursor-pointer flex-col items-center rounded-lg border-2 border-dashed border-line bg-canvas px-6 py-8 text-center transition-colors hover:border-indigo-300">
+              <span class="grid h-12 w-12 place-items-center rounded-full bg-white text-indigo-600 shadow-subtle ring-1 ring-line">
+                <span class="material-symbols-outlined">cloud_upload</span>
+              </span>
+              <span class="mt-3 text-headline-sm text-ink">Drag and drop a JSON file here</span>
+              <span class="mt-1 text-body-sm text-slate-500">Postman Collection v2.0/v2.1, OpenAPI 3.x or Swagger 2.0, up to 25 MB</span>
+              <span class="btn btn-secondary btn-sm mt-4">Browse files</span>
+              <input id="import-file" type="file" accept=".json,application/json" class="sr-only">
+            </label>
+            <div id="import-file-card" class="flex items-center gap-3 rounded-lg border border-line bg-white p-3" hidden>
+              <span class="grid h-9 w-9 shrink-0 place-items-center rounded bg-indigo-50 text-indigo-600"><span class="material-symbols-outlined">description</span></span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate font-mono text-code-md font-medium text-ink" data-file-name></p>
+                <p class="text-body-sm text-slate-500" data-file-size></p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm btn-icon" data-action="clear-file" aria-label="Remove file">
+                <span class="material-symbols-outlined">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="import-panel-paste" role="tabpanel" aria-labelledby="import-tab-paste" data-panel="paste" class="pt-4" hidden>
+            <label class="sr-only" for="import-raw">JSON document</label>
+            <textarea id="import-raw" class="textarea input-mono h-56 resize-y" spellcheck="false" placeholder='{ "info": { "name": "My API", "schema": "…/collection/v2.1.0/collection.json" }, "item": [] }'></textarea>
+          </div>
+          <p class="field-error" data-error-for="file" hidden></p>
+        </div>
+
+        <div id="import-preview" aria-live="polite"></div>
+
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="sm:col-span-2">
+            <label class="label" for="import-name">Project name</label>
+            <input id="import-name" name="name" class="input" maxlength="100" autocomplete="off">
+            <p class="field-error" data-error-for="name" hidden></p>
+          </div>
+          <div>
+            <label class="label" for="import-version">Version</label>
+            <input id="import-version" name="version" class="input input-mono" maxlength="50" autocomplete="off">
+            <p class="field-error" data-error-for="version" hidden></p>
+          </div>
+          <div class="sm:col-span-3">
+            <label class="label" for="import-description">Description</label>
+            <textarea id="import-description" name="description" class="textarea h-20 resize-y" maxlength="2000"></textarea>
+            <p class="field-error" data-error-for="description" hidden></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-line bg-canvas px-6 py-3 sm:flex-row sm:items-center">
+        <a href="/samples/core-payment.postman.json" download class="inline-flex items-center gap-1.5 text-body-md font-medium text-indigo-600 hover:text-indigo-700">
+          <span class="material-symbols-outlined">download</span>Download a sample collection
+        </a>
+        <div class="flex justify-end gap-2">
+          <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+          <button type="submit" id="import-submit" class="btn btn-primary" disabled>
+            <span class="material-symbols-outlined" data-icon>auto_awesome</span><span data-label>Import and generate docs</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{{end}}

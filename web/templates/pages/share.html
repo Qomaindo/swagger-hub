@@ -1,0 +1,54 @@
+{{define "content"}}{{with .Share}}
+<article class="space-y-5">
+  <div class="space-y-2">
+    <p class="text-body-sm text-slate-500">{{.ProjectName}}</p>
+    <h1 class="text-headline-lg text-ink">{{.Title}}</h1>
+    <div class="flex min-w-0 items-start gap-2">
+      <span class="badge-method {{methodClass .Method}} mt-0.5 shrink-0">{{.Method}}</span>
+      <code class="min-w-0 break-all font-mono text-code-md text-slate-700">{{.Target}}</code>
+    </div>
+  </div>
+
+  <div class="card flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 text-body-sm text-slate-500">
+    <span class="badge font-mono font-semibold {{statusTone .Status}}">{{.Status}} {{.StatusText}}</span>
+    <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">timer</span>{{.LatencyMS}} ms</span>
+    <span>{{bytes .Size}}</span>
+    {{if .Truncated}}<span class="badge badge-info">Truncated at 5 MB</span>{{end}}
+    <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
+    {{if .CreatedByName}}<span>Shared by <span class="text-ink">{{.CreatedByName}}</span></span>{{end}}
+    <span>Captured <time datetime="{{isoTime .CreatedAt}}">{{datetime .CreatedAt}}</time></span>
+    <span>Link expires <time datetime="{{isoTime .ExpiresAt}}">{{datetime .ExpiresAt}}</time></span>
+  </div>
+
+  {{if or .HiddenHeaders .Redactions}}
+  <p class="flex items-start gap-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-body-sm text-sky-800">
+    <span class="material-symbols-outlined mt-px text-[16px]" aria-hidden="true">shield_lock</span>
+    <span>Secrets were removed before sharing:{{if .HiddenHeaders}} {{.HiddenHeaders}} sensitive header{{if ne .HiddenHeaders 1}}s{{end}} left out{{end}}{{if and .HiddenHeaders .Redactions}},{{end}}{{if .Redactions}} {{.Redactions}} secret value{{if ne .Redactions 1}}s{{end}} shown as <code class="font-mono">[hidden]</code>{{end}}.</span>
+  </p>
+  {{end}}
+
+  <section class="space-y-2" aria-labelledby="share-headers-title">
+    <details class="group rounded-lg border border-line bg-white">
+      <summary id="share-headers-title" class="flex cursor-pointer list-none items-center justify-between px-3 py-2 text-label-md text-slate-600">
+        Response headers ({{len .Headers}})
+        <span class="material-symbols-outlined text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+      </summary>
+      <dl class="max-h-72 overflow-auto border-t border-line-soft px-3 py-2 font-mono text-code-sm">
+        {{range .Headers}}<div class="flex gap-2 py-0.5"><dt class="shrink-0 text-indigo-700">{{.Key}}:</dt><dd class="min-w-0 break-all text-slate-700">{{.Value}}</dd></div>{{end}}
+      </dl>
+    </details>
+  </section>
+
+  <section class="space-y-2" aria-label="Response body">
+    {{if .Binary}}
+    <p class="rounded-lg border border-line bg-white px-3 py-4 text-center text-body-sm text-slate-500">Binary response ({{bytes .Size}}), not shown.</p>
+    {{else if not .Body}}
+    <p class="rounded-lg border border-line bg-white px-3 py-4 text-center text-body-sm text-slate-500">Empty response body.</p>
+    {{else}}
+    <div id="share-body"><div class="skeleton h-40 w-full"></div></div>
+    {{end}}
+  </section>
+
+  <p class="text-body-sm text-slate-400">A read-only snapshot of one response, shared from Swagger Hub. It does not give access to anything else.</p>
+</article>
+{{end}}{{end}}

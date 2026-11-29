@@ -1,0 +1,152 @@
+{{define "content"}}
+<div class="w-full space-y-6 px-margin py-space-xl lg:px-margin-desktop">
+  <div>
+    <h1 class="text-headline-lg text-ink">Setting Profile</h1>
+    <p class="mt-1 max-w-2xl text-body-md text-slate-500">Your account details, password and how Swagger Hub shows things to you. Each section saves on its own.</p>
+  </div>
+
+  {{with .User}}
+  <form id="profile-form" class="card overflow-hidden" novalidate>
+    <div class="grid gap-6 p-6 md:grid-cols-[220px_1fr]">
+      <div>
+        <h2 class="text-headline-sm text-ink">Profile</h2>
+        <p class="mt-1 text-body-sm text-slate-500">How you appear in the sidebar and the user list.</p>
+      </div>
+      <div class="space-y-4">
+        <div class="flex items-center gap-4">
+          <span id="avatar-preview" class="contents">
+            {{if .AvatarURL}}
+            <img src="{{.AvatarURL}}" alt="" class="h-16 w-16 shrink-0 rounded-full object-cover ring-1 ring-line">
+            {{else}}
+            <span class="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-aurora-line text-headline-sm font-semibold text-white" aria-hidden="true">{{initials .Name}}</span>
+            {{end}}
+          </span>
+          <div class="min-w-0 text-body-sm text-slate-500">
+            <p class="text-label-md text-ink">{{roleLabel .Role}}</p>
+            <p>Your role is set by an admin.</p>
+          </div>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="label" for="profile-name">Full name</label>
+            <input id="profile-name" name="name" class="input" maxlength="100" autocomplete="name" value="{{.Name}}" required>
+            <p class="field-error" data-error-for="name" hidden></p>
+          </div>
+          <div>
+            <label class="label" for="profile-email">Email</label>
+            <input id="profile-email" name="email" type="email" class="input" maxlength="254" autocomplete="email" value="{{.Email}}" required>
+            <p class="field-error" data-error-for="email" hidden></p>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="profile-avatar">Avatar URL <span class="font-normal text-slate-400">(optional)</span></label>
+          <input id="profile-avatar" name="avatar_url" type="url" class="input input-mono" maxlength="2048" placeholder="https://…/me.png" spellcheck="false" autocomplete="off" value="{{.AvatarURL}}">
+          <p class="field-error" data-error-for="avatar_url" hidden></p>
+          <p class="mt-1 text-body-sm text-slate-500">An https image link. Leave it empty to show your initials.</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-3 border-t border-line bg-canvas px-6 py-3">
+      <span class="text-body-sm text-slate-500" data-dirty-note hidden>Unsaved changes</span>
+      <button type="submit" class="btn btn-primary" disabled>
+        <span class="material-symbols-outlined" data-icon aria-hidden="true">save</span><span data-label>Save profile</span>
+      </button>
+    </div>
+  </form>
+
+  <form id="password-form" class="card overflow-hidden" novalidate>
+    <div class="grid gap-6 p-6 md:grid-cols-[220px_1fr]">
+      <div>
+        <h2 class="text-headline-sm text-ink">Password</h2>
+        <p class="mt-1 text-body-sm text-slate-500">You stay signed in on this device after changing it.</p>
+      </div>
+      <div class="max-w-md space-y-4">
+        <input type="text" name="username" autocomplete="username" value="{{.Email}}" hidden>
+        <div>
+          <label class="label" for="pw-current">Current password</label>
+          <input id="pw-current" name="current_password" type="password" class="input" autocomplete="current-password" required>
+          <p class="field-error" data-error-for="current_password" hidden></p>
+        </div>
+        <div>
+          <label class="label" for="pw-new">New password</label>
+          <input id="pw-new" name="new_password" type="password" class="input" autocomplete="new-password" minlength="8" maxlength="72" aria-describedby="pw-strength" required>
+          <p class="field-error" data-error-for="new_password" hidden></p>
+          <div id="pw-strength" class="mt-2" aria-live="polite">
+            <div class="flex gap-1" aria-hidden="true">
+              <span class="h-1 flex-1 rounded-full bg-slate-200" data-bar></span>
+              <span class="h-1 flex-1 rounded-full bg-slate-200" data-bar></span>
+              <span class="h-1 flex-1 rounded-full bg-slate-200" data-bar></span>
+              <span class="h-1 flex-1 rounded-full bg-slate-200" data-bar></span>
+            </div>
+            <p class="mt-1 text-body-sm text-slate-500" data-strength-text>At least 8 characters. Longer passphrases are stronger.</p>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="pw-confirm">Confirm new password</label>
+          <input id="pw-confirm" name="confirm_password" type="password" class="input" autocomplete="new-password" required>
+          <p class="field-error" data-error-for="confirm_password" hidden></p>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-3 border-t border-line bg-canvas px-6 py-3">
+      <button type="submit" class="btn btn-primary">
+        <span class="material-symbols-outlined" data-icon aria-hidden="true">lock_reset</span><span data-label>Change password</span>
+      </button>
+    </div>
+  </form>
+
+  <form id="prefs-form" class="card overflow-hidden" novalidate>
+    <div class="grid gap-6 p-6 md:grid-cols-[220px_1fr]">
+      <div>
+        <h2 class="text-headline-sm text-ink">Preferences</h2>
+        <p class="mt-1 text-body-sm text-slate-500">Only affect what you see.</p>
+      </div>
+      <div class="space-y-5">
+        <div class="max-w-md">
+          <label class="label" for="pref-env">Default environment</label>
+          <input id="pref-env" name="preferences.default_env" class="input" maxlength="50" list="pref-env-options" placeholder="Development" autocomplete="off" value="{{.Preferences.DefaultEnv}}">
+          <datalist id="pref-env-options">
+            <option value="Development"></option>
+            <option value="Staging"></option>
+            <option value="Production"></option>
+          </datalist>
+          <p class="field-error" data-error-for="preferences.default_env" hidden></p>
+          <p class="mt-1 text-body-sm text-slate-500">When a project has an environment with this name, Try It Out starts with it. Other people still see the project’s active environment.</p>
+        </div>
+        <fieldset>
+          <legend class="label">JSON indentation</legend>
+          <div class="grid max-w-md grid-cols-2 gap-3">
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-indigo-400 has-[:checked]:bg-indigo-50/50">
+              <input type="radio" name="json_indent" value="2" class="mt-1 accent-indigo-600"{{if ne .Preferences.JSONIndent 4}} checked{{end}}>
+              <span class="min-w-0">
+                <span class="block text-label-md text-ink">2 spaces</span>
+                <code class="mt-1 block whitespace-pre font-mono text-code-sm text-slate-500">{
+  "id": 1
+}</code>
+              </span>
+            </label>
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 has-[:checked]:border-indigo-400 has-[:checked]:bg-indigo-50/50">
+              <input type="radio" name="json_indent" value="4" class="mt-1 accent-indigo-600"{{if eq .Preferences.JSONIndent 4}} checked{{end}}>
+              <span class="min-w-0">
+                <span class="block text-label-md text-ink">4 spaces</span>
+                <code class="mt-1 block whitespace-pre font-mono text-code-sm text-slate-500">{
+    "id": 1
+}</code>
+              </span>
+            </label>
+          </div>
+          <p class="field-error" data-error-for="preferences.json_indent" hidden></p>
+          <p class="mt-1 text-body-sm text-slate-500">Used for request bodies, responses and example payloads.</p>
+        </fieldset>
+      </div>
+    </div>
+    <div class="flex items-center justify-end gap-3 border-t border-line bg-canvas px-6 py-3">
+      <span class="text-body-sm text-slate-500" data-dirty-note hidden>Unsaved changes</span>
+      <button type="submit" class="btn btn-primary" disabled>
+        <span class="material-symbols-outlined" data-icon aria-hidden="true">save</span><span data-label>Save preferences</span>
+      </button>
+    </div>
+  </form>
+  {{end}}
+</div>
+{{end}}

@@ -1,0 +1,16 @@
+{{define "auth_layout.html"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · Swagger Hub</title>
+  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg">
+  {{template "head_assets"}}
+  <script id="boot" type="application/json">{{.Boot}}</script>
+  {{if .Page}}<script type="module" src="/static/js/pages/{{.Page}}.js"></script>{{end}}
+</head>
+<body class="aurora-mesh">
+  <main id="main" class="flex min-h-screen flex-col items-center justify-center px-4 py-10">{{block "content" .}}{{end}}</main>
+  {{template "toasts" .}}
+</body>
+</html>{{end}}

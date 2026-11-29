@@ -1,0 +1,51 @@
+{{define "sidebar"}}
+<div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-slate-900/30 lg:hidden" hidden></div>
+{{/* Below 768px the sidebar is an off-canvas drawer; from 768px to 1023px it is an icon rail
+     that the header's menu button expands; from 1024px it is always fully open. */}}
+<aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-sidebar -translate-x-full flex-col border-r border-line bg-canvas transition-[transform,width] md:translate-x-0 lg:translate-x-0" aria-label="Main navigation">
+  <div class="sidebar-head flex h-14 items-center gap-2.5 px-5">
+    <a href="/dashboard" class="flex items-center gap-2.5 rounded aurora-ring" aria-label="Swagger Hub home">
+      {{template "logo" "h-7 w-7 shrink-0"}}
+      <span class="sidebar-label text-headline-sm text-ink">Swagger Hub</span>
+    </a>
+  </div>
+  <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-3">
+    <p class="sidebar-hide section-title px-3 pb-1.5">Workspace</p>
+    <a href="/dashboard" title="Dashboard" class="nav-item aurora-ring{{if eq .Active "dashboard"}} is-active{{end}}"{{if eq .Active "dashboard"}} aria-current="page"{{end}}>
+      <span class="material-symbols-outlined" aria-hidden="true">grid_view</span><span class="sidebar-label">Dashboard</span>
+    </a>
+    <a href="/projects" title="Project List" class="nav-item aurora-ring{{if eq .Active "projects"}} is-active{{end}}"{{if eq .Active "projects"}} aria-current="page"{{end}}>
+      <span class="material-symbols-outlined" aria-hidden="true">folder_open</span><span class="sidebar-label">Project List</span>
+    </a>
+    <a href="/plugins" title="Plugin" class="nav-item aurora-ring{{if eq .Active "plugins"}} is-active{{end}}"{{if eq .Active "plugins"}} aria-current="page"{{end}}>
+      <span class="material-symbols-outlined" aria-hidden="true">extension</span><span class="sidebar-label">Plugin</span>
+    </a>
+    <a href="/users" title="User List" class="nav-item aurora-ring{{if eq .Active "users"}} is-active{{end}}"{{if eq .Active "users"}} aria-current="page"{{end}}>
+      <span class="material-symbols-outlined" aria-hidden="true">group</span><span class="sidebar-label">User List</span>
+    </a>
+    <a href="/settings/profile" title="Setting Profile" class="nav-item aurora-ring{{if eq .Active "settings"}} is-active{{end}}"{{if eq .Active "settings"}} aria-current="page"{{end}}>
+      <span class="material-symbols-outlined" aria-hidden="true">tune</span><span class="sidebar-label">Setting Profile</span>
+    </a>
+  </nav>
+  {{with .User}}
+  <div class="sidebar-user border-t border-line p-3">
+    <div class="sidebar-user-card flex items-center gap-2.5 rounded-lg bg-white p-2 shadow-subtle ring-1 ring-line">
+      <span class="contents" data-user-avatar>
+      {{if .AvatarURL}}
+      <img src="{{.AvatarURL}}" alt="" class="h-8 w-8 shrink-0 rounded-full object-cover">
+      {{else}}
+      <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-aurora-line text-label-md font-semibold text-white" aria-hidden="true">{{initials .Name}}</span>
+      {{end}}
+      </span>
+      <div class="sidebar-label min-w-0 flex-1 leading-tight">
+        <p class="truncate text-label-md text-ink" data-user-name>{{.Name}}</p>
+        <p class="truncate text-body-sm text-slate-500">{{roleLabel .Role}}</p>
+      </div>
+      <button type="button" class="sidebar-hide btn btn-ghost btn-sm btn-icon" data-action="logout" title="Log out" aria-label="Log out">
+        <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+      </button>
+    </div>
+  </div>
+  {{end}}
+</aside>
+{{end}}

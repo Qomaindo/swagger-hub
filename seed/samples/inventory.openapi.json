@@ -1,0 +1,579 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Inventory Service",
+    "version": "3.1.0",
+    "description": "Product catalog, stock levels and warehouse locations."
+  },
+  "servers": [
+    {
+      "url": "https://httpbin.org/anything",
+      "description": "Echo server for trying requests"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Products"
+    },
+    {
+      "name": "Stock"
+    },
+    {
+      "name": "Warehouses"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/products": {
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "List products",
+        "operationId": "listProducts",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "furniture",
+                "electronics",
+                "office"
+              ]
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of products",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Product"
+                  }
+                },
+                "example": [
+                  {
+                    "sku": "SKU-1042",
+                    "name": "Aeron Desk Chair",
+                    "category": "furniture",
+                    "price": {
+                      "amount": 129900,
+                      "currency": "usd"
+                    },
+                    "active": true,
+                    "updated_at": "2026-11-27T14:03:00Z"
+                  }
+                ]
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Create a product",
+        "operationId": "createProduct",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductInput"
+              },
+              "example": {
+                "sku": "SKU-1042",
+                "name": "Aeron Desk Chair",
+                "category": "furniture",
+                "price": {
+                  "amount": 129900,
+                  "currency": "usd"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                },
+                "example": {
+                  "sku": "SKU-1042",
+                  "name": "Aeron Desk Chair",
+                  "category": "furniture",
+                  "price": {
+                    "amount": 129900,
+                    "currency": "usd"
+                  },
+                  "active": true,
+                  "updated_at": "2026-11-27T14:03:00Z"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "validation_failed",
+                  "message": "price.amount must be positive"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "SKU already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "conflict",
+                  "message": "SKU-1042 already exists"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/products/{sku}": {
+      "parameters": [
+        {
+          "name": "sku",
+          "in": "path",
+          "required": true,
+          "description": "Stock keeping unit.",
+          "schema": {
+            "type": "string",
+            "example": "SKU-1042"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Get a product",
+        "operationId": "getProduct",
+        "responses": {
+          "200": {
+            "description": "The product",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Replace a product",
+        "operationId": "replaceProduct",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Products"
+        ],
+        "summary": "Archive a product",
+        "operationId": "archiveProduct",
+        "responses": {
+          "204": {
+            "description": "Archived"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/stock/{sku}": {
+      "get": {
+        "tags": [
+          "Stock"
+        ],
+        "summary": "Get stock levels",
+        "operationId": "getStock",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "description": "Stock keeping unit.",
+            "schema": {
+              "type": "string",
+              "example": "SKU-1042"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stock per warehouse",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StockLevel"
+                  }
+                },
+                "example": [
+                  {
+                    "sku": "SKU-1042",
+                    "warehouse_id": "wh-sfo-1",
+                    "on_hand": 42,
+                    "reserved": 5
+                  },
+                  {
+                    "sku": "SKU-1042",
+                    "warehouse_id": "wh-nyc-2",
+                    "on_hand": 17,
+                    "reserved": 0
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stock/{sku}/adjustments": {
+      "post": {
+        "tags": [
+          "Stock"
+        ],
+        "summary": "Adjust stock",
+        "operationId": "adjustStock",
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "description": "Stock keeping unit.",
+            "schema": {
+              "type": "string",
+              "example": "SKU-1042"
+            }
+          }
+        ],
+        "description": "Adds or removes units. Use a negative quantity for removals.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Adjustment"
+              },
+              "example": {
+                "warehouse_id": "wh-sfo-1",
+                "quantity": -3,
+                "reason": "damaged"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Adjustment recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StockLevel"
+                },
+                "example": {
+                  "sku": "SKU-1042",
+                  "warehouse_id": "wh-sfo-1",
+                  "on_hand": 39,
+                  "reserved": 5
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Would go below zero",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "insufficient_stock",
+                  "message": "Only 2 units on hand"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/warehouses": {
+      "get": {
+        "tags": [
+          "Warehouses"
+        ],
+        "summary": "List warehouses",
+        "operationId": "listWarehouses",
+        "responses": {
+          "200": {
+            "description": "Warehouses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Warehouse"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "responses": {
+      "NotFound": {
+        "description": "Not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "not_found",
+              "message": "No product with that SKU"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Missing or invalid token",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            },
+            "example": {
+              "code": "unauthorized",
+              "message": "Bearer token required"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Money": {
+        "type": "object",
+        "required": [
+          "amount",
+          "currency"
+        ],
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "description": "Minor units",
+            "example": 129900
+          },
+          "currency": {
+            "type": "string",
+            "example": "usd"
+          }
+        }
+      },
+      "ProductInput": {
+        "type": "object",
+        "required": [
+          "sku",
+          "name",
+          "price"
+        ],
+        "properties": {
+          "sku": {
+            "type": "string",
+            "example": "SKU-1042"
+          },
+          "name": {
+            "type": "string",
+            "example": "Aeron Desk Chair"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "furniture",
+              "electronics",
+              "office"
+            ]
+          },
+          "price": {
+            "$ref": "#/components/schemas/Money"
+          }
+        }
+      },
+      "Product": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ProductInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "active": {
+                "type": "boolean"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        ]
+      },
+      "StockLevel": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "warehouse_id": {
+            "type": "string",
+            "example": "wh-sfo-1"
+          },
+          "on_hand": {
+            "type": "integer"
+          },
+          "reserved": {
+            "type": "integer"
+          }
+        }
+      },
+      "Adjustment": {
+        "type": "object",
+        "required": [
+          "warehouse_id",
+          "quantity"
+        ],
+        "properties": {
+          "warehouse_id": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "received",
+              "sold",
+              "damaged",
+              "correction"
+            ]
+          }
+        }
+      },
+      "Warehouse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "wh-sfo-1"
+          },
+          "name": {
+            "type": "string",
+            "example": "San Francisco 1"
+          },
+          "country": {
+            "type": "string",
+            "example": "US"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

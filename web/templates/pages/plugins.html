@@ -1,0 +1,22 @@
+{{define "content"}}
+<div class="w-full space-y-6 px-margin py-space-xl lg:px-margin-desktop">
+  <div>
+    <h1 class="text-headline-lg text-ink">Plugin</h1>
+    <p class="mt-1 max-w-3xl text-body-md text-slate-500">Integrations for this Swagger Hub server. Shared response links need a public address: the server's own domain, or an ngrok tunnel when Swagger Hub runs on a laptop or inside a private network.{{if not .IsAdmin}} Only admins change plugins.{{end}}</p>
+  </div>
+  <section aria-labelledby="plugin-list-title" class="space-y-3">
+    <h2 id="plugin-list-title" class="section-title">Plugin List</h2>
+    <div id="plugin-list" class="grid gap-4 xl:grid-cols-2">
+      <div class="skeleton h-56 w-full"></div>
+      <div class="skeleton h-56 w-full"></div>
+    </div>
+  </section>
+  <section aria-labelledby="shares-title" class="space-y-3">
+    <div>
+      <h2 id="shares-title" class="text-headline-md text-ink">Shared response links</h2>
+      <p class="mt-1 text-body-md text-slate-500">{{if .IsAdmin}}Every link people created. Revoke one to stop it opening at once.{{else}}Links you created from Try It Out. Revoke one to stop it opening at once.{{end}}</p>
+    </div>
+    <div id="share-list"><div class="skeleton h-24 w-full"></div></div>
+  </section>
+</div>
+{{end}}

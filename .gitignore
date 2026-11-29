@@ -1,0 +1,22 @@
+# Design reference only
+template/
+
+# Environment
+.env
+
+# Build output
+bin/
+*.exe
+web/static/css/app.css
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Browser tests (Playwright)
+node_modules/
+e2e/.mail/
+e2e/report/
+e2e/results/

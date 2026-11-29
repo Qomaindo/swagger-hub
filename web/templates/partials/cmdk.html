@@ -1,0 +1,23 @@
+{{define "cmdk"}}
+<div id="cmdk" class="fixed inset-0 z-50" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="relative mx-auto mt-[12vh] w-full max-w-xl px-4">
+    <div class="modal-panel overflow-hidden" role="dialog" aria-modal="true" aria-label="Search projects and endpoints">
+      <div class="flex h-12 items-center gap-2 border-b border-line px-4">
+        <span class="material-symbols-outlined text-slate-400">search</span>
+        <input id="cmdk-input" type="text" class="h-full flex-1 bg-transparent text-body-lg text-ink outline-none placeholder:text-slate-400"
+               placeholder="Search projects and endpoints…" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list">
+        <kbd class="kbd">Esc</kbd>
+      </div>
+      <ul id="cmdk-list" role="listbox" aria-label="Results" class="max-h-[50vh] overflow-y-auto p-2"></ul>
+      <p id="cmdk-hint" class="px-4 py-8 text-center text-body-md text-slate-500">Type at least 2 characters to search.</p>
+      <div class="flex h-9 items-center gap-4 border-t border-line bg-canvas px-4 text-label-sm text-slate-500">
+        <span class="flex items-center gap-1"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+        <span class="flex items-center gap-1"><kbd class="kbd">↵</kbd> open</span>
+        <span class="flex items-center gap-1"><kbd class="kbd">Esc</kbd> close</span>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

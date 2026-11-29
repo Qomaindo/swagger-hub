@@ -1,0 +1,39 @@
+{{define "content"}}
+<div class="w-full max-w-sm">
+  <div class="mb-6 flex flex-col items-center text-center">
+    {{template "logo" "h-11 w-11 shadow-overlay rounded-[10px]"}}
+    <h1 class="mt-4 text-headline-lg text-ink">Sign in to Swagger Hub</h1>
+    <p class="mt-1 text-body-md text-slate-500">Your API specs, docs and environments in one place.</p>
+  </div>
+
+  <div class="card overflow-hidden shadow-overlay">
+    <div class="aurora-strip"></div>
+    <form id="login-form" class="space-y-4 p-6" method="post" action="/login" novalidate>
+      <div>
+        <label class="label" for="email">Email</label>
+        <input id="email" name="email" type="email" class="input" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required autofocus>
+        <p class="field-error" data-error-for="email" hidden></p>
+      </div>
+      <div>
+        <div class="flex items-baseline justify-between gap-2">
+          <label class="label" for="password">Password</label>
+          {{if .ResetEnabled}}<a class="text-body-sm font-medium text-indigo-600 hover:text-indigo-800" href="/forgot-password">Forgot password?</a>{{end}}
+        </div>
+        <div class="relative">
+          <input id="password" name="password" type="password" class="input pr-10" autocomplete="current-password" required>
+          <button type="button" data-action="toggle-password" class="absolute inset-y-0 right-0 grid w-10 place-items-center rounded-r text-slate-400 transition-colors hover:text-ink aurora-ring" aria-label="Show password" aria-pressed="false" aria-controls="password">
+            <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+        <p class="field-error" data-error-for="password" hidden></p>
+      </div>
+      <button type="submit" class="btn btn-primary w-full">
+        <span class="material-symbols-outlined" data-icon aria-hidden="true">login</span><span data-label>Sign in</span>
+      </button>
+      <noscript><p class="text-body-sm text-rose-600">Swagger Hub needs JavaScript to sign in.</p></noscript>
+    </form>
+  </div>
+
+  {{if not .ResetEnabled}}<p class="mt-6 text-center text-body-sm text-slate-500">Forgot your password? Ask a Swagger Hub admin to reset it.</p>{{end}}
+</div>
+{{end}}

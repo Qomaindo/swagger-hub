@@ -1,0 +1,13 @@
+{
+  "name": "swagger-hub-e2e",
+  "private": true,
+  "description": "Browser tests for Swagger Hub (Playwright). The app itself is Go; see README.",
+  "scripts": {
+    "e2e": "playwright test",
+    "e2e:headed": "playwright test --headed",
+    "e2e:report": "playwright show-report e2e/report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

@@ -1,0 +1,38 @@
+{{define "header"}}
+<header class="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur-md">
+  <div class="aurora-strip"></div>
+  <div class="flex h-14 items-center gap-3 px-4 lg:px-gutter-desktop">
+    <button type="button" class="btn btn-ghost btn-sm btn-icon lg:hidden" data-action="toggle-sidebar" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+      <span class="material-symbols-outlined">menu</span>
+    </button>
+    <button type="button" class="btn btn-ghost btn-sm btn-icon hidden lg:inline-flex" data-action="collapse-sidebar" aria-controls="sidebar"
+      aria-expanded="{{if .SidebarCollapsed}}false{{else}}true{{end}}"
+      aria-label="{{if .SidebarCollapsed}}Expand sidebar{{else}}Collapse sidebar{{end}}"
+      title="{{if .SidebarCollapsed}}Expand sidebar{{else}}Collapse sidebar{{end}} (Ctrl+B)">
+      <span class="material-symbols-outlined" data-collapse-icon>{{if .SidebarCollapsed}}left_panel_open{{else}}left_panel_close{{end}}</span>
+    </button>
+    <nav aria-label="Breadcrumb" class="hidden min-w-0 md:block">
+      <ol class="flex items-center gap-1.5 text-body-md">
+        {{range $i, $c := .Crumbs}}
+          {{if $i}}<li class="text-slate-300" aria-hidden="true">/</li>{{end}}
+          {{if $c.Href}}
+            <li><a href="{{$c.Href}}" class="text-slate-500 transition-colors hover:text-ink">{{$c.Label}}</a></li>
+          {{else}}
+            <li class="truncate font-medium text-ink" aria-current="page" data-crumb-current>{{$c.Label}}</li>
+          {{end}}
+        {{end}}
+      </ol>
+    </nav>
+    <button type="button" data-action="open-search" class="ml-auto flex h-9 w-full min-w-0 max-w-sm items-center gap-2 rounded border border-line bg-canvas px-3 text-left text-body-md text-slate-400 transition-colors hover:border-slate-300 aurora-ring md:ml-6">
+      <span class="material-symbols-outlined text-slate-400">search</span>
+      <span class="flex-1 truncate">Search projects and endpoints…</span>
+      <kbd class="kbd hidden sm:inline-flex" data-shortcut-label>Ctrl K</kbd>
+    </button>
+    {{if .CanEdit}}
+    <button type="button" data-action="import" class="btn btn-primary ml-auto shrink-0 md:ml-0" aria-label="Import API (JSON)">
+      <span class="material-symbols-outlined">add</span><span class="hidden sm:inline">Import API (JSON)</span>
+    </button>
+    {{end}}
+  </div>
+</header>
+{{end}}

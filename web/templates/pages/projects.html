@@ -1,0 +1,57 @@
+{{define "content"}}
+<div class="w-full space-y-6 px-margin py-space-xl lg:px-margin-desktop">
+  <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+    <div>
+      <div class="flex items-center gap-2">
+        <h1 class="text-headline-lg text-ink">Project List</h1>
+        <span id="project-count" class="badge badge-neutral" hidden></span>
+      </div>
+      <p class="mt-1 max-w-2xl text-body-md text-slate-500">Your imported API collections and their interactive Swagger documentation.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      {{if .CanEdit}}
+      <button type="button" data-action="import" class="btn btn-primary">
+        <span class="material-symbols-outlined">upload_file</span>Import JSON
+      </button>
+      {{end}}
+      <div class="flex items-center rounded border border-line bg-white p-0.5" role="group" aria-label="Layout">
+        <button type="button" class="btn btn-ghost btn-sm btn-icon aria-pressed:bg-slate-100 aria-pressed:text-ink" data-view="grid" aria-pressed="true" title="Grid view" aria-label="Grid view">
+          <span class="material-symbols-outlined">grid_view</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm btn-icon aria-pressed:bg-slate-100 aria-pressed:text-ink" data-view="list" aria-pressed="false" title="List view" aria-label="List view">
+          <span class="material-symbols-outlined">view_list</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card flex flex-col justify-between gap-3 p-2 md:flex-row md:items-center">
+    <div class="flex items-center gap-1 overflow-x-auto" role="group" aria-label="Filter by source">
+      <button type="button" class="chip border-transparent" data-source="" aria-pressed="true">All <span data-count></span></button>
+      <button type="button" class="chip border-transparent" data-source="postman" aria-pressed="false">Postman <span data-count></span></button>
+      <button type="button" class="chip border-transparent" data-source="openapi" aria-pressed="false">OpenAPI / Swagger <span data-count></span></button>
+    </div>
+    <div class="flex w-full items-center gap-2 md:w-auto">
+      <div class="relative flex-1 md:w-72">
+        <span class="material-symbols-outlined pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[16px] text-slate-400">search</span>
+        <label class="sr-only" for="project-search">Filter projects</label>
+        <input id="project-search" type="search" class="input h-8 pl-8 text-body-sm" placeholder="Filter by name or description…" autocomplete="off">
+      </div>
+      <label class="sr-only" for="project-sort">Sort</label>
+      <select id="project-sort" class="select h-8 w-auto text-body-sm">
+        <option value="updated">Recently updated</option>
+        <option value="name">Name A–Z</option>
+        <option value="endpoints">Most endpoints</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="projects-root" aria-live="polite" aria-busy="true">
+    <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3 min-[1760px]:grid-cols-4">
+      <div class="card space-y-3 p-5"><span class="skeleton block h-3 w-28"></span><span class="skeleton block h-5 w-48"></span><span class="skeleton block h-3 w-full"></span><span class="skeleton block h-14 w-full"></span></div>
+      <div class="card space-y-3 p-5"><span class="skeleton block h-3 w-24"></span><span class="skeleton block h-5 w-40"></span><span class="skeleton block h-3 w-full"></span><span class="skeleton block h-14 w-full"></span></div>
+      <div class="card hidden space-y-3 p-5 xl:block"><span class="skeleton block h-3 w-28"></span><span class="skeleton block h-5 w-44"></span><span class="skeleton block h-3 w-full"></span><span class="skeleton block h-14 w-full"></span></div>
+    </div>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1080" viewBox="0 0 1660 1080" role="img" aria-labelledby="fc-title fc-desc">
+<title id="fc-title">Swagger Hub: user flow</title>
+<desc id="fc-desc">Sign in (with optional password reset by email), the main menu, importing and opening projects, the project page tabs, and Try It Out with history, login helper and read-only share links.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#475569"/></marker>
+<style>
+text{font-family:Inter,'Segoe UI',Roboto,Arial,sans-serif;dominant-baseline:central}
+.t,.s{text-anchor:middle}
+.title{font-size:18px;font-weight:700;fill:#0f172a;text-anchor:start}
+.sec{font-size:13px;font-weight:600;fill:#475569}
+.lab{font-size:12px;fill:#475569;dominant-baseline:auto}
+.box{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1;stroke-dasharray:6 4}
+.n{fill:#fff;stroke:#475569;stroke-width:1.2}.p{fill:#eef2ff;stroke:#6366f1;stroke-width:1.2}
+.g{fill:#ecfdf5;stroke:#10b981;stroke-width:1.2}.r{fill:#fff1f2;stroke:#f43f5e;stroke-width:1.2}
+.opt{stroke-dasharray:5 3}.d{fill:#f1f5f9;stroke:#475569;stroke-width:1.2}
+.t{font-size:14px;font-weight:600}.s{font-size:12px}
+.tn{fill:#0f172a}.sn{fill:#64748b}.tp{fill:#3730a3}.sp{fill:#4f46e5}.tg{fill:#065f46}.sg{fill:#047857}.tr{fill:#9f1239}
+.a{fill:none;stroke:#475569;stroke-width:1.3}
+</style>
+</defs>
+<rect width="1660" height="1080" fill="#ffffff"/>
+<text class="title" x="20" y="30">Swagger Hub: user flow</text>
+<rect class="box" x="20" y="60" width="300" height="550" rx="16"/>
+<text class="sec" x="36" y="82" text-anchor="start">Sign in</text>
+<rect class="n" x="60" y="100" width="220" height="52" rx="10"/>
+<text class="t tn" x="170" y="118">Login</text>
+<text class="s sn" x="170" y="136">Email + password</text>
+<polygon class="d" points="75,220 170,180 265,220 170,260"/>
+<text class="t tn" x="170" y="220">Credentials OK?</text>
+<path class="a" d="M170 152 L170 178" marker-end="url(#ah)"/>
+<path class="a" d="M75 220 L40 220 L40 126 L58 126" marker-end="url(#ah)"/>
+<text class="lab" x="44" y="212" text-anchor="start">No</text>
+<rect class="n opt" x="60" y="300" width="220" height="52" rx="10"/>
+<text class="t tn" x="170" y="318">Forgot password?</text>
+<text class="s sn" x="170" y="336">Only when SMTP is set</text>
+<path class="a" d="M170 260 L170 298" marker-end="url(#ah)"/>
+<text class="lab" x="178" y="278" text-anchor="start">Forgot it</text>
+<rect class="n" x="60" y="380" width="220" height="52" rx="10"/>
+<text class="t tn" x="170" y="398">Email with reset link</text>
+<text class="s sn" x="170" y="416">Works once, 30 minutes</text>
+<path class="a" d="M170 352 L170 378" marker-end="url(#ah)"/>
+<rect class="n" x="60" y="460" width="220" height="52" rx="10"/>
+<text class="t tn" x="170" y="478">Set a new password</text>
+<text class="s sn" x="170" y="496">Other devices signed out</text>
+<path class="a" d="M170 432 L170 458" marker-end="url(#ah)"/>
+<rect class="n" x="60" y="540" width="220" height="44" rx="10"/>
+<text class="t tn" x="170" y="562">Back to Login</text>
+<path class="a" d="M170 512 L170 538" marker-end="url(#ah)"/>
+<rect class="box" x="340" y="60" width="900" height="360" rx="16"/>
+<text class="sec" x="356" y="82" text-anchor="start">Main menu (sidebar)</text>
+<rect class="n" x="380" y="194" width="170" height="52" rx="10"/>
+<text class="t tn" x="465" y="212">Main menu</text>
+<text class="s sn" x="465" y="230">Sidebar</text>
+<path class="a" d="M265 220 L378 220" marker-end="url(#ah)"/>
+<text class="lab" x="279" y="212" text-anchor="start">Yes</text>
+<rect class="n" x="620" y="84" width="200" height="52" rx="10"/>
+<text class="t tn" x="720" y="102">Dashboard</text>
+<text class="s sn" x="720" y="120">Counts, recent imports</text>
+<rect class="n" x="620" y="150" width="200" height="52" rx="10"/>
+<text class="t tn" x="720" y="168">Plugin</text>
+<text class="s sn" x="720" y="186">Public address for shares</text>
+<rect class="n" x="620" y="216" width="200" height="52" rx="10"/>
+<text class="t tn" x="720" y="234">User List</text>
+<text class="s sn" x="720" y="252">Admins manage users</text>
+<rect class="n" x="620" y="282" width="200" height="52" rx="10"/>
+<text class="t tn" x="720" y="300">Setting Profile</text>
+<text class="s sn" x="720" y="318">Password, default env</text>
+<rect class="n" x="620" y="348" width="200" height="44" rx="10"/>
+<text class="t tn" x="720" y="370">Log out</text>
+<path class="a" d="M550 220 L618 110" marker-end="url(#ah)"/>
+<path class="a" d="M550 220 L618 176" marker-end="url(#ah)"/>
+<path class="a" d="M550 220 L618 242" marker-end="url(#ah)"/>
+<path class="a" d="M550 220 L618 308" marker-end="url(#ah)"/>
+<path class="a" d="M550 220 L618 370" marker-end="url(#ah)"/>
+<rect class="p" x="870" y="88" width="340" height="52" rx="10"/>
+<text class="t tp" x="1040" y="106">ngrok tunnel</text>
+<text class="s sp" x="1040" y="124">Admin connects; for a laptop</text>
+<rect class="n" x="870" y="154" width="340" height="52" rx="10"/>
+<text class="t tn" x="1040" y="172">Server domain</text>
+<text class="s sn" x="1040" y="190">PUBLIC_BASE_URL; safer on a server</text>
+<rect class="n" x="870" y="220" width="340" height="52" rx="10"/>
+<text class="t tn" x="1040" y="238">Shared links</text>
+<text class="s sn" x="1040" y="256">Views, expiry, revoke</text>
+<path class="a" d="M820 176 L868 114" marker-end="url(#ah)"/>
+<path class="a" d="M820 176 L868 180" marker-end="url(#ah)"/>
+<path class="a" d="M820 176 L868 246" marker-end="url(#ah)"/>
+<rect class="box" x="340" y="440" width="600" height="530" rx="16"/>
+<text class="sec" x="924" y="462" text-anchor="end">Projects and import</text>
+<rect class="n" x="380" y="470" width="170" height="52" rx="10"/>
+<text class="t tn" x="465" y="488">Project List</text>
+<text class="s sn" x="465" y="506">Only your projects</text>
+<path class="a" d="M465 246 L465 468" marker-end="url(#ah)"/>
+<polygon class="d" points="377,590 465,554 553,590 465,626"/>
+<text class="t tn" x="465" y="590">Import or open?</text>
+<path class="a" d="M465 522 L465 552" marker-end="url(#ah)"/>
+<polygon class="d" points="665,590 760,550 855,590 760,630"/>
+<text class="t tn" x="760" y="590">Member or admin?</text>
+<path class="a" d="M553 590 L663 590" marker-end="url(#ah)"/>
+<text class="lab" x="567" y="582" text-anchor="start">Open</text>
+<rect class="r" x="690" y="690" width="140" height="44" rx="10"/>
+<text class="t tr" x="760" y="712">Not found page</text>
+<path class="a" d="M760 630 L760 688" marker-end="url(#ah)"/>
+<text class="lab" x="768" y="648" text-anchor="start">No</text>
+<rect class="p" x="380" y="680" width="170" height="52" rx="10"/>
+<text class="t tp" x="465" y="698">Import API</text>
+<text class="s sp" x="465" y="716">File or paste JSON</text>
+<path class="a" d="M465 626 L465 678" marker-end="url(#ah)"/>
+<text class="lab" x="473" y="644" text-anchor="start">Import</text>
+<rect class="p" x="355" y="760" width="220" height="52" rx="10"/>
+<text class="t tp" x="465" y="778">Preview</text>
+<text class="s sp" x="465" y="796">Format, endpoints, warnings</text>
+<path class="a" d="M465 732 L465 758" marker-end="url(#ah)"/>
+<polygon class="d" points="377,872 465,836 553,872 465,908"/>
+<text class="t tn" x="465" y="872">New project?</text>
+<path class="a" d="M465 812 L465 834" marker-end="url(#ah)"/>
+<rect class="p" x="620" y="800" width="260" height="52" rx="10"/>
+<text class="t tp" x="750" y="818">Create project</text>
+<text class="s sp" x="750" y="836">Endpoints + Development env</text>
+<rect class="p" x="620" y="880" width="260" height="52" rx="10"/>
+<text class="t tp" x="750" y="898">Re-import</text>
+<text class="s sp" x="750" y="916">Keep edits? Changelog saved</text>
+<path class="a" d="M553 872 L590 872 L590 826 L618 826" marker-end="url(#ah)"/>
+<path class="a" d="M590 872 L590 906 L618 906" marker-end="url(#ah)"/>
+<text class="lab" x="584" y="844" text-anchor="end">Yes</text>
+<text class="lab" x="584" y="924" text-anchor="end">Existing</text>
+<rect class="box" x="960" y="440" width="280" height="530" rx="16"/>
+<text class="sec" x="976" y="462" text-anchor="start">Project page (Swagger-style)</text>
+<rect class="n" x="980" y="476" width="240" height="52" rx="10"/>
+<text class="t tn" x="1100" y="494">API List</text>
+<text class="s sn" x="1100" y="512">Endpoints by tag, docs</text>
+<rect class="n" x="980" y="546" width="240" height="52" rx="10"/>
+<text class="t tn" x="1100" y="564">Env Setting</text>
+<text class="s sn" x="1100" y="582">URL, variables, login helper</text>
+<rect class="p" x="980" y="616" width="240" height="52" rx="10"/>
+<text class="t tp" x="1100" y="634">Members</text>
+<text class="s sp" x="1100" y="652">Admin adds viewer/editor</text>
+<rect class="n" x="980" y="686" width="240" height="52" rx="10"/>
+<text class="t tn" x="1100" y="704">Changes</text>
+<text class="s sn" x="1100" y="722">Diff per import, breaking</text>
+<rect class="n" x="980" y="756" width="240" height="52" rx="10"/>
+<text class="t tn" x="1100" y="774">Activity</text>
+<text class="s sn" x="1100" y="792">Who changed what</text>
+<rect class="p" x="980" y="826" width="240" height="52" rx="10"/>
+<text class="t tp" x="1100" y="844">Edit endpoints</text>
+<text class="s sp" x="1100" y="862">Editors only</text>
+<rect class="n" x="980" y="896" width="240" height="52" rx="10"/>
+<text class="t tn" x="1100" y="914">Export OpenAPI</text>
+<text class="s sn" x="1100" y="932">Download JSON</text>
+<path class="a" d="M855 590 L958 590" marker-end="url(#ah)"/>
+<text class="lab" x="869" y="582" text-anchor="start">Yes</text>
+<path class="a" d="M880 826 L958 826" marker-end="url(#ah)"/>
+<path class="a" d="M880 906 L958 906" marker-end="url(#ah)"/>
+<rect class="box" x="1280" y="60" width="340" height="940" rx="16"/>
+<text class="sec" x="1296" y="82" text-anchor="start">Try It Out and sharing</text>
+<rect class="n" x="1310" y="96" width="280" height="52" rx="10"/>
+<text class="t tn" x="1450" y="114">Try It Out</text>
+<text class="s sn" x="1450" y="132">Pick env, params, body</text>
+<path class="a" d="M1220 502 L1252 502 L1252 122 L1308 122" marker-end="url(#ah)"/>
+<rect class="n opt" x="1310" y="172" width="280" height="52" rx="10"/>
+<text class="t tn" x="1450" y="190">Get token</text>
+<text class="s sn" x="1450" y="208">Login helper, optional</text>
+<path class="a" d="M1450 148 L1450 170" marker-end="url(#ah)"/>
+<rect class="n" x="1310" y="248" width="280" height="52" rx="10"/>
+<text class="t tn" x="1450" y="266">Execute via server</text>
+<text class="s sn" x="1450" y="284">Rate limit, blocked addresses</text>
+<path class="a" d="M1450 224 L1450 246" marker-end="url(#ah)"/>
+<rect class="n" x="1310" y="324" width="280" height="52" rx="10"/>
+<text class="t tn" x="1450" y="342">Response</text>
+<text class="s sn" x="1450" y="360">Status, headers, body, cURL</text>
+<path class="a" d="M1450 300 L1450 322" marker-end="url(#ah)"/>
+<polygon class="d" points="1380,436 1450,402 1520,436 1450,470"/>
+<text class="t tn" x="1450" y="436">401?</text>
+<path class="a" d="M1450 376 L1450 400" marker-end="url(#ah)"/>
+<path class="a" d="M1520 436 L1604 436 L1604 198 L1592 198" marker-end="url(#ah)"/>
+<text class="lab" x="1532" y="428" text-anchor="start">Yes: retry</text>
+<rect class="n" x="1310" y="500" width="280" height="52" rx="10"/>
+<text class="t tn" x="1450" y="518">Saved to your history</text>
+<text class="s sn" x="1450" y="536">Last 20, restore or share</text>
+<path class="a" d="M1450 470 L1450 498" marker-end="url(#ah)"/>
+<text class="lab" x="1458" y="488" text-anchor="start">No</text>
+<rect class="n" x="1310" y="580" width="280" height="52" rx="10"/>
+<text class="t tn" x="1450" y="598">Click Share</text>
+<text class="s sn" x="1450" y="616">Choose expiry: 1 hour to 30 days</text>
+<path class="a" d="M1450 552 L1450 578" marker-end="url(#ah)"/>
+<polygon class="d" points="1350,702 1450,662 1550,702 1450,742"/>
+<text class="t tn" x="1450" y="702">Public address?</text>
+<path class="a" d="M1450 632 L1450 660" marker-end="url(#ah)"/>
+<path class="a" d="M1550 702 L1632 702 L1632 34 L1040 34 L1040 86" marker-end="url(#ah)"/>
+<text class="lab" x="1562" y="694" text-anchor="start">No</text>
+<text class="lab" x="1050" y="22" text-anchor="start">No public address yet: connect ngrok or set the domain</text>
+<rect class="g" x="1310" y="774" width="280" height="52" rx="10"/>
+<text class="t tg" x="1450" y="792">Read-only link</text>
+<text class="s sg" x="1450" y="810">/s/&lt;token&gt;, secrets hidden</text>
+<path class="a" d="M1450 742 L1450 772" marker-end="url(#ah)"/>
+<text class="lab" x="1458" y="760" text-anchor="start">Yes</text>
+<rect class="g" x="1310" y="852" width="280" height="52" rx="10"/>
+<text class="t tg" x="1450" y="870">Anyone opens it</text>
+<text class="s sg" x="1450" y="888">No login, sees nothing else</text>
+<path class="a" d="M1450 826 L1450 850" marker-end="url(#ah)"/>
+<rect class="n" x="1310" y="930" width="280" height="52" rx="10"/>
+<text class="t tn" x="1450" y="948">Link expires or is revoked</text>
+<text class="s sn" x="1450" y="966">Plugin page, Shared links</text>
+<path class="a" d="M1450 904 L1450 928" marker-end="url(#ah)"/>
+<text class="sec" x="20" y="1045">Legend</text>
+<rect class="n" x="90" y="1030" width="28" height="20" rx="5"/>
+<text class="lab" x="126" y="1044">Everyone (any role)</text>
+<rect class="p" x="296.8" y="1030" width="28" height="20" rx="5"/>
+<text class="lab" x="332.8" y="1044">Editors or admins only</text>
+<rect class="g" x="525.2" y="1030" width="28" height="20" rx="5"/>
+<text class="lab" x="561.2" y="1044">Public, no sign-in</text>
+<rect class="r" x="724.8000000000001" y="1030" width="28" height="20" rx="5"/>
+<text class="lab" x="760.8000000000001" y="1044">Blocked</text>
+<rect class="n opt" x="845.2" y="1030" width="28" height="20" rx="5"/>
+<text class="lab" x="881.2" y="1044">Optional step</text>
+<polygon class="d" points="1008.8000000000001,1040 1024.8000000000002,1030 1040.8000000000002,1040 1024.8000000000002,1050"/>
+<text class="lab" x="1048.8000000000002" y="1044">Decision</text>
+</svg>
